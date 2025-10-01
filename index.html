@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Calculadora estadística ±3σ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <!-- Solo tipografía; sin frameworks ni CDNs de UI -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <h1 class="title">Calculadora estadística ±3σ</h1>
+    <p class="subtitle">Listo para GitHub Pages · Solo valores, sin mostrar desarrollos.</p>
+  </header>
+
+  <main class="container" id="main">
+    <!-- Sección de entrada -->
+    <section aria-labelledby="entrada-title" class="card">
+      <div class="card-header">
+        <h2 id="entrada-title">Entrada de datos</h2>
+        <p class="muted">Ingresa al menos 10 números. Puedes usar punto o coma como separador decimal.</p>
+      </div>
+
+      <div class="controls">
+        <div class="controls-left">
+          <button id="addFieldBtn" class="btn">Agregar campo</button>
+          <button id="removeFieldBtn" class="btn btn-secondary">Eliminar campo</button>
+          <button id="exampleBtn" class="btn btn-secondary">Ejemplo de datos</button>
+        </div>
+        <div class="controls-right">
+          <button id="calcBtn" class="btn btn-accent">Calcular</button>
+          <button id="clearBtn" class="btn btn-danger">Limpiar todo</button>
+        </div>
+      </div>
+
+      <div id="inputsGrid" class="grid" role="group" aria-label="Campos numéricos">
+        <!-- Los inputs se generan dinámicamente -->
+      </div>
+
+      <div id="messageArea" class="sr-messages" aria-live="polite"></div>
+    </section>
+
+    <!-- Sección de resultados (pasos) -->
+    <section aria-labelledby="resultados-title" class="card">
+      <div class="card-header">
+        <h2 id="resultados-title">Resultados</h2>
+        <p class="muted">Los pasos se revelan en secuencia: media → σ → límites → varianza → error.</p>
+      </div>
+
+      <ol class="steps">
+        <li id="step-mean" class="step" aria-hidden="true">
+          <div class="step-badge">Paso 1</div>
+          <div class="step-content">
+            <h3>Media (μ)</h3>
+            <output id="meanValue" class="value" aria-live="polite">—</output>
+          </div>
+        </li>
+
+        <li id="step-sigma" class="step" aria-hidden="true">
+          <div class="step-badge">Paso 2</div>
+          <div class="step-content">
+            <h3>Desviación estándar (σ)</h3>
+            <output id="sigmaValue" class="value" aria-live="polite">—</output>
+          </div>
+        </li>
+
+        <li id="step-limits" class="step" aria-hidden="true">
+          <div class="step-badge">Paso 3</div>
+          <div class="step-content limits">
+            <h3>Límites de aceptación (±3σ)</h3>
+            <div class="limits-grid">
+              <div>
+                <div class="label">Límite inferior</div>
+                <output id="lowerLimit" class="value" aria-live="polite">—</output>
+              </div>
+              <div>
+                <div class="label">Límite superior</div>
+                <output id="upperLimit" class="value" aria-live="polite">—</output>
+              </div>
+            </div>
+          </div>
+        </li>
+
+        <li id="step-var" class="step" aria-hidden="true">
+          <div class="step-badge">Paso 4</div>
+          <div class="step-content">
+            <h3>Varianza (poblacional)</h3>
+            <output id="varValue" class="value" aria-live="polite">—</output>
+          </div>
+        </li>
+
+        <li id="step-error" class="step" aria-hidden="true">
+          <div class="step-badge">Paso 5</div>
+          <div class="step-content">
+            <h3>Error absoluto (3 × varianza)</h3>
+            <output id="errorValue" class="value" aria-live="polite">—</output>
+          </div>
+        </li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <small>© 2025 · Calculadora ±3σ · Hecha con HTML, CSS y JS puros.</small>
+  </footer>
+
+  <script src="js/app.js" defer></script>
+</body>
+</html>
